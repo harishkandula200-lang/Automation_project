@@ -8,7 +8,7 @@ import org.openqa.selenium.support.How;
 /**
  * LoginPage — SauceDemo Login Page Object
  *
- * URL: https://www.saucedemo.com
+ * URL: https://www.saucedemo.com/
  *
  * Locator strategies demonstrated (as per requirements):
  *  - @FindBy(id)           — username, password fields
