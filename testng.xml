@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<!--
+    TestNG Suite Configuration
+    ══════════════════════════
+    Controls:
+      - Parallel execution (at method level for Cucumber scenarios)
+      - Thread pool size
+      - Test grouping (Smoke, Regression, etc.)
+      - Listener registration (Extent Reports)
+
+    Run via Maven: mvn test -Dsurefire.suiteXmlFiles=testng.xml
+    Or directly  : Right-click testng.xml → Run As TestNG Suite (IntelliJ)
+-->
+<suite name="Hybrid-BDD-Framework-Suite"
+       verbose="1"
+       parallel="methods"
+       thread-count="3"
+       data-provider-thread-count="3">
+
+    <!-- ── Global Parameters (accessible as System.getProperty in tests) ── -->
+    <parameter name="browser"   value="chrome"/>
+    <parameter name="headless"  value="false"/>
+    <parameter name="env"       value="dev"/>
+
+    <!-- ── Listeners ──────────────────────────────────────────────────────── -->
+    <listeners>
+        <!-- Built-in TestNG listeners for better reporting -->
+        <listener class-name="org.testng.reporters.SuiteHTMLReporter"/>
+        <listener class-name="org.testng.reporters.EmailableReporter2"/>
+    </listeners>
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!--  FULL REGRESSION RUN                                                -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <test name="Regression-Tests" preserve-order="true">
+        <classes>
+            <class name="com.framework.runners.TestRunner"/>
+        </classes>
+    </test>
+
+</suite>

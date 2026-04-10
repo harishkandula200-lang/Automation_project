@@ -1,0 +1,62 @@
+# =============================================================================
+# .gitignore — Hybrid BDD Framework
+# =============================================================================
+
+# ── Maven Build Output ─────────────────────────────────────────────────────
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# ── IDE Files ──────────────────────────────────────────────────────────────
+.idea/
+*.iws
+*.iml
+*.ipr
+.classpath
+.project
+.settings/
+.factorypath
+*.eclipse
+.vscode/
+*.code-workspace
+
+# ── Test Reports (generated, not committed) ────────────────────────────────
+reports/extent-reports/
+reports/cucumber-reports/
+reports/screenshots/
+!reports/.gitkeep
+
+# ── Logs (generated at runtime) ───────────────────────────────────────────
+logs/
+!logs/.gitkeep
+
+# ── Cucumber Rerun File ────────────────────────────────────────────────────
+target/rerun/
+
+# ── OS Files ──────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Sensitive Config (NEVER commit credentials) ───────────────────────────
+# Use CI/CD secrets or vault — never commit real usernames/passwords
+# src/test/resources/config/production.properties
+
+# ── WebDriver Binaries ────────────────────────────────────────────────────
+drivers/*.exe
+drivers/*.bin
+drivers/chromedriver
+drivers/geckodriver
+drivers/msedgedriver
+
+# ── Maven Wrapper (keep if using) ─────────────────────────────────────────
+# .mvn/
+
+# ── Node / NPM (if Allure CLI used) ──────────────────────────────────────
+node_modules/
+npm-debug.log
+
+# ── Allure Results ────────────────────────────────────────────────────────
+allure-results/
+allure-report/
